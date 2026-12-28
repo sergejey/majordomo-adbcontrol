@@ -14,11 +14,11 @@ $adbcontrol_module = new adbcontrol();
 $adbcontrol_module->getConfig();
 $tmp = SQLSelectOne("SELECT ID FROM adbdevices LIMIT 1");
 if (!$tmp['ID']) {
-    echo "No devices added";
+    echo $adbcontrol_module->t('ADBCONTROL_LOG_NO_DEVICES', 'No devices added');
     exit; // no devices added -- no need to run this cycle
 }
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . ' ' . sprintf($adbcontrol_module->t('ADBCONTROL_LOG_RUNNING', 'running %s'), basename(__FILE__)) . PHP_EOL;
 
 $checkEvery=(int)$adbcontrol_module->config['POLL_DEVICES'];
 if (!$checkEvery) {
@@ -38,13 +38,13 @@ while (1)
 
     if ((time()-$latest_restart)>$restartEvery) {
         $latest_restart=time();
-        echo date('Y-m-d H:i:s').' Restarting ADB...';
+        echo date('Y-m-d H:i:s').' '.$adbcontrol_module->t('ADBCONTROL_LOG_RESTARTING', 'Restarting ADB...');
         $adbcontrol_module->restartAdb();
     }
 
    if ((time()-$latest_check)>$checkEvery) {
     $latest_check=time();
-    echo date('Y-m-d H:i:s').' Polling devices...';
+    echo date('Y-m-d H:i:s').' '.$adbcontrol_module->t('ADBCONTROL_LOG_POLLING', 'Polling devices...');
     $adbcontrol_module->processCycle();
    }
 
@@ -55,4 +55,4 @@ while (1)
    }
    sleep(1);
 }
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($adbcontrol_module->t('ADBCONTROL_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));

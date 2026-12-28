@@ -7,30 +7,30 @@
              [#if VERSION!=""#]
              <pre>[#VERSION#]</pre>
              [#else#]
-             Make sure you have <b>adb</b> installed (<i>sudo apt-get install adb</i>).
+             <#LANG_ADBCONTROL_ADB_INSTALL_HINT#>
              [#endif#]
             </div>
                     <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form">
                 <fieldset>
                     <div class="form-group">
                         <label class="control-label">
-                            Auto-restart ADB server (every seconds):
+                            <#LANG_ADBCONTROL_RESTART_ADB#>
                         </label>
                         <input type="text" name="restart_adb" value="[#RESTART_ADB#]" class="form-control">
-                        <div class="help-block">(3600 by default)</div>
+                        <div class="help-block"><#LANG_ADBCONTROL_DEFAULT_3600#></div>
                     </div>
 
                     <div class="form-group">
                         <label class="control-label">
-                            Poll devices (every seconds):
+                            <#LANG_ADBCONTROL_POLL_DEVICES#>
                         </label>
                         <input type="text" name="poll_devices" value="[#POLL_DEVICES#]" class="form-control">
-                        <div class="help-block">(5 by default)</div>
+                        <div class="help-block"><#LANG_ADBCONTROL_DEFAULT_5#></div>
                     </div>
 
                     <div class="form-group">
                         <label class="control-label">
-                            Save all operations to log-file:
+                            <#LANG_ADBCONTROL_LOG_ENABLED#>
                         </label>
                         <input type="radio" name="log_enabled" value="1" [#if LOG_ENABLED="1"#] checked[#endif#]> <#LANG_YES#>
                         <input type="radio" name="log_enabled" value="0" [#if LOG_ENABLED!="1"#] checked[#endif#]> <#LANG_NO#>
