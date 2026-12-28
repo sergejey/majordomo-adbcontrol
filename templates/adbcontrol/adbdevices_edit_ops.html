@@ -1,9 +1,9 @@
 <div class="row">
     <div class="col-md-5">
-        <h4>Run shell command</h4>
+        <h4><#LANG_ADBCONTROL_RUN_SHELL#></h4>
         <form action="?" method="get" class="form">
             <div class="form-group">
-             <input type="text" name="cmd" value="[#CMD#]" class="form-control" placeholder="Shell command">
+             <input type="text" name="cmd" value="[#CMD#]" class="form-control" placeholder="<#LANG_ADBCONTROL_SHELL_PLACEHOLDER#>">
             </div>
             <div class="form-group">
              <input type="submit" name="submit" value="<#LANG_SEND#>" class="btn btn-default">
@@ -17,10 +17,10 @@
             <input type="hidden" name="op" value="shell">
         </form>
         <hr>
-        <h4>Send key-code</h4>
+        <h4><#LANG_ADBCONTROL_SEND_KEY#></h4>
         <form action="?" method="get" class="form">
             <div class="form-group">
-                <input type="text" name="key" value="[#KEY#]" class="form-control" placeholder="Key code">
+                <input type="text" name="key" value="[#KEY#]" class="form-control" placeholder="<#LANG_ADBCONTROL_KEY_PLACEHOLDER#>">
             </div>
             <div class="form-group">
                 <input type="submit" name="submit" value="<#LANG_SEND#>" class="btn btn-default">
@@ -34,10 +34,10 @@
             <input type="hidden" name="op" value="key">
         </form>
         <hr>
-        <h4>Run activity</h4>
+        <h4><#LANG_ADBCONTROL_RUN_ACTIVITY#></h4>
         <form action="?" method="get" class="form">
             <div class="form-group">
-                <input type="text" name="activity" value="[#ACTIVITY#]" class="form-control" placeholder="Package/Activity">
+                <input type="text" name="activity" value="[#ACTIVITY#]" class="form-control" placeholder="<#LANG_ADBCONTROL_ACTIVITY_PLACEHOLDER#>">
             </div>
             <div class="form-group">
                 <input type="submit" name="submit" value="<#LANG_SEND#>" class="btn btn-default">
@@ -51,7 +51,7 @@
             <input type="hidden" name="op" value="run">
         </form>
         <hr>
-        <h4>Install APK</h4>
+        <h4><#LANG_ADBCONTROL_INSTALL_APK#></h4>
         <form action="?" method="post" class="form" enctype="multipart/form-data">
             <div class="form-group">
                 <input type="file" name="apk" class="form-control">
@@ -65,10 +65,10 @@
             <input type="hidden" name="op" value="apk">
         </form>
         <hr>
-        <h4>Other</h4>
-        <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&op=processes" class="btn btn-default">Get list of processes</a>
+        <h4><#LANG_ADBCONTROL_OTHER#></h4>
+        <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&op=processes" class="btn btn-default"><#LANG_ADBCONTROL_GET_PROCESSES#></a>
         <br/><br/>
-        <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&op=packages" class="btn btn-default">Get list of packages</a>
+        <a href="?id=[#ID#]&tab=<#TAB#>&view_mode=<#VIEW_MODE#>&op=packages" class="btn btn-default"><#LANG_ADBCONTROL_GET_PACKAGES#></a>
         <hr>
     </div>
     <div class="col-md-7">
